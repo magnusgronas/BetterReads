@@ -1,0 +1,204 @@
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    max-width: 100%;
+}
+
+body{
+    background-color: #333333;
+}
+
+#main{
+    background-color: #F5F2EB;
+}
+
+/* === Søkeseksjon === */
+.searchbar-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding-top: 40px;
+    min-height: 30vh;
+}
+
+.searchbar-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.searchbar-container h2 {
+    font-size: 1.8rem;
+    margin: 0;
+    padding-bottom: 5px;
+    text-align: center;
+}
+
+.searchbar-main {
+    display: flex;
+    align-items: center;
+    background: white;
+    border: 2px solid #ccc;
+    border-radius: 8px;
+    width: 30%;
+    min-width: 400px;
+    margin: 0 auto;
+}
+
+.searchbar-main form {
+    display: flex;
+    align-items: center;
+    width: 100%;
+}
+
+.searchbar-main select,
+.searchbar-main input {
+    border: none;
+    outline: none;
+    padding: 10px;
+    font-size: 16px;
+    border-radius: 5px 0 0 5px;
+}
+
+.searchbar-main select {
+    background: #f0f0f0;
+    border-right: 1px solid #ccc;
+    cursor: pointer;
+}
+
+.searchbar-main input {
+    flex: 1;
+}
+
+.search-btn-main,
+.barcode-btn-main {
+    background: inherit;
+    color: #787878;
+    border: none;
+    padding: 0 0.8em;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.search-btn-main:hover,
+.barcode-btn-main:hover {
+    color: #000000;
+}
+
+.searchbar-main i {
+    font-size: 20px;
+}
+
+.button-separator {
+    width: 1px;
+    height: 24px;
+    background-color: #ccc;
+    margin: 0 8px;
+}
+
+/* === Bokliste === */
+.top-picks {
+    text-align: center;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.scroll-container {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 20px 0;
+}
+
+.liste::-webkit-scrollbar {
+    display: none;
+}
+
+.liste img {
+    height: auto;
+    width: auto;
+    flex: 0 0 auto;
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease;
+}
+
+.liste img:hover {
+    transform: scale(1.05);
+}
+
+.scroll-btn {
+    position: absolute;
+    z-index: 10;
+    background-color: transparent;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.scroll-btn.left {
+    left: calc(15%);
+}
+
+.scroll-btn.right {
+    right: calc(15%);
+}
+
+.material-symbols-outlined {
+    font-size: clamp(20px, 3vw, 32px);
+}
+
+#underHeader {
+    text-align: center;
+}
+
+/* === Bokliste-bilder (ens størrelse) === */
+
+.liste {
+    display: flex;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    gap: 6px; /* reduserer avstand mellom bøkene */
+    padding: 15px 5px;
+    width: 60%;
+    margin: 0 auto;
+}
+
+.liste a {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    color: inherit;
+    width: 140px;
+    margin: 0 3px;
+}
+
+
+
+.liste img {
+    width: 140px;           /* Fast bredde */
+    height: 210px;          /* Fast høyde */
+    object-fit: cover;      /* Cropper bildet pent */
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease;
+}
+
+.liste img:hover {
+    transform: scale(1.05);
+}

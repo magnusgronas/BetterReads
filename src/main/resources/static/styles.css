@@ -1,0 +1,192 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@100..900&display=swap');
+
+/* Globale variabler */
+:root {
+    --maincolor: #F5F2EB;
+    --textcolor: black;
+    --navColor: #9CAFB7;
+}
+
+/* === BASE === */
+body {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    max-width: 100%;
+    overflow-x: hidden;
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background-color: var(--maincolor);
+    color: var(--textcolor);
+}
+
+main {
+    flex: 1;
+}
+
+/* === NAVBAR === */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--maincolor);
+    padding: 15px 15px;
+    position: relative;
+    border-bottom: 1px solid #cccccc;
+}
+
+.navbar h1 {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    margin: 0;
+}
+
+.navbar #header a {
+    font-family: "Roboto Slab", serif;
+    font-size: 2em;
+    text-decoration: none;
+    color: black;
+    font-weight: bold;
+}
+
+.navbar .auth-links {
+    margin-left: auto;
+    display: flex;
+    gap: 20px;
+}
+
+.navbar .auth-links a {
+    text-decoration: none;
+    color: var(--textcolor);
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.navbar a:hover {
+    color: #706F6F;
+}
+
+.navbar .user .material-symbols-outlined {
+    font-size: 50px;
+    font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 48;
+}
+
+/* === SIDEMENY === */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: -250px;
+    width: 250px;
+    height: 100vh;
+    background-color: var(--maincolor);
+    padding-top: 60px;
+    transition: left 0.3s ease-in-out;
+    z-index: 1000;
+}
+
+.sidebar.show-menu {
+    left: 0;
+    box-shadow: 2px 0px 10px rgba(0, 0, 0, 0.2);
+}
+
+.sidebar-logo {
+    text-align: right;
+    padding: 10px 20px;
+    font-size: 24px;
+    font-family: "Roboto Slab", serif;
+}
+
+.sidebar-logo .logo-part1 {
+    font-weight: 300;
+    color: #333;
+}
+
+.sidebar-logo .logo-part2 {
+    font-weight: 700;
+    color: #333;
+}
+
+.menu {
+    display: flex;
+    flex-direction: column;
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+}
+
+.menu li {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid black;
+}
+
+.menu li a {
+    text-decoration: none;
+    color: var(--textcolor);
+    font-size: 18px;
+    display: block;
+    transition: color 0.2s;
+}
+
+.menu li a:hover {
+    color: #4f4f4f;
+}
+
+#hamburger-icon {
+    font-size: 32px;
+    cursor: pointer;
+    padding: 10px;
+    margin-left: 10px;
+}
+
+/* === FOOTER === */
+.footer {
+    background-color: #333;
+    color: white;
+    padding: 30px 0;
+    text-align: center;
+    margin: 0;
+    border: none;
+}
+
+.footer-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.footer-section {
+    flex: 1;
+    min-width: 200px;
+    margin: 10px;
+}
+
+.footer h3 {
+    padding-bottom: 10px;
+}
+
+.footer-header {
+    font-family: "Roboto Slab", serif;
+}
+
+.skinny {
+    font-weight: 200;
+}
+
+.fat {
+    font-weight: 600;
+}
+
+.copyright {
+    margin-top: 20px;
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+body > *:not(footer) {
+    flex-grow: 1;
+}

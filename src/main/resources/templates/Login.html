@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Logg inn</title>
+    <link rel="stylesheet" th:href="@{/login.css}">
+
+</head>
+<body>
+<header class="signup-header">
+    <h1 id="header">
+        <a th:href="@{/}">
+            <span class="skinny">better</span><span class="fat">reads</span>
+        </a>
+    </h1>
+    <hr>
+</header>
+<div class="container">
+    <h2>Logg inn</h2>
+    <form class="signin-form" th:action="@{/login}" method="POST" th:object="${user}">
+        <div th:if="${error}">
+            <p th:text="${error}"></p>
+        </div>
+
+        <div class="input-group">
+            <label for="email">Email</label>
+            <input type="email" name="email" id="email" placeholder="Enter your email" required>
+            <div th:if="${#fields.hasErrors('email')}" class="error-text" th:errors="*{email}"></div>
+        </div>
+        <div class="input-group">
+            <label for="password">Password</label>
+            <input type="password" name="password" id="password" placeholder="Enter your password" required>
+            <div th:if="${#fields.hasErrors('password')}" class="error-text" th:errors="*{password}"></div>
+        </div>
+        <button type="submit">Logg inn</button>
+        <a th:href="@{/signup}"><p class ="register-link">No account?</p></a>
+    </form>
+</div>
+
+</body>
+</html>
